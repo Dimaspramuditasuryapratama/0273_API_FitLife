@@ -21,3 +21,17 @@ exports.tambahKalori = async (req, res) => {
         res.status(500).json({ message: 'Error server', error: error.message });
     }
 };
+
+exports.getKaloriHariIni = async (req, res) => {
+    const { userId } = req.params;
+    try {
+        const tanggal = new Date().toISOString().split('T')[0];
+        const result = await db.query(
+            'SELECT * FROM calorie_records WHERE user_id = $1 AND tanggal = $2',
+            [userId, tanggal]
+        );
+        // Logic total kalori
+    } catch (error) {
+        res.status(500).json({ message: 'Error server', error: error.message });
+    }
+};

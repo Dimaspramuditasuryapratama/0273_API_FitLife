@@ -8,7 +8,14 @@ exports.register = async (req, res) => {
         if (!nama || !email || !password) {
             return res.status(400).json({ message: 'Semua field wajib diisi' });
         }
-        // Logic selanjutnya
+
+    const existing = await db.query('SELECT * FROM users WHERE email = $1', [email]);
+        if (existing.rows.length > 0) {
+            return res.status(400).json({ message: 'Email sudah terdaftar' });
+        }
+
+        const hashedPassword = await bcrypt.hash(password, 10);
+        // Logic insert
     } catch (error) {
         res.status(500).json({ message: 'Error server', error: error.message });
     }

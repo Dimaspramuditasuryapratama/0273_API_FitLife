@@ -15,7 +15,16 @@ exports.register = async (req, res) => {
         }
 
         const hashedPassword = await bcrypt.hash(password, 10);
-        // Logic insert
+        const result = await db.query(
+            'INSERT INTO users (nama, email, password) VALUES ($1, $2, $3) RETURNING id',
+            [nama, email, hashedPassword]
+        );
+
+        res.status(201).json({
+            status: 'success',
+            message: 'Registrasi berhasil',
+            userId: result.rows[0].id
+        });
     } catch (error) {
         res.status(500).json({ message: 'Error server', error: error.message });
     }

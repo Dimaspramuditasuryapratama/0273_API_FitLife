@@ -40,3 +40,13 @@ exports.getKaloriHariIni = async (req, res) => {
         res.status(500).json({ message: 'Error server', error: error.message });
     }
 };
+
+exports.hapusKalori = async (req, res) => {
+    const { id } = req.params;
+    try {
+        await db.query('DELETE FROM calorie_records WHERE id = $1', [id]);
+        res.status(200).json({ status: 'success', message: 'Data kalori dihapus' });
+    } catch (error) {
+        res.status(500).json({ message: 'Error server', error: error.message });
+    }
+};

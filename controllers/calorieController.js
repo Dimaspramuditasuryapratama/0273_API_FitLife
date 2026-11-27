@@ -30,7 +30,12 @@ exports.getKaloriHariIni = async (req, res) => {
             'SELECT * FROM calorie_records WHERE user_id = $1 AND tanggal = $2',
             [userId, tanggal]
         );
-        // Logic total kalori
+        const totalKalori = result.rows.reduce((sum, item) => sum + item.kalori, 0);
+        res.status(200).json({
+            status: 'success',
+            data: result.rows,
+            total_kalori: totalKalori
+        });
     } catch (error) {
         res.status(500).json({ message: 'Error server', error: error.message });
     }

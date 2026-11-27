@@ -35,3 +35,16 @@ exports.hitungIMT = async (req, res) => {
         res.status(500).json({ message: 'Error server', error: error.message });
     }
 };
+
+exports.getRiwayatIMT = async (req, res) => {
+    const { userId } = req.params;
+    try {
+        const result = await db.query(
+            'SELECT * FROM bmi_records WHERE user_id = $1 ORDER BY created_at DESC',
+            [userId]
+        );
+        res.status(200).json({ status: 'success', data: result.rows });
+    } catch (error) {
+        res.status(500).json({ message: 'Error server', error: error.message });
+    }
+};

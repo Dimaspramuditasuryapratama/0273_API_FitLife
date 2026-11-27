@@ -44,7 +44,24 @@ exports.login = async (req, res) => {
         if (!isMatch) {
             return res.status(401).json({ message: 'Password salah' });
         }
-        // Logic token
+                const token = jwt.sign(
+            { id: user.id, email: user.email },
+            process.env.JWT_SECRET,
+            { expiresIn: '7d' }
+        );
+
+        res.status(200).json({
+            status: 'success',
+            message: 'Login berhasil',
+            token,
+            user: {
+                id: user.id,
+                nama: user.nama,
+                email: user.email,
+                tinggi_badan: user.tinggi_badan,
+                target_kalori: user.target_kalori
+            }
+        });
     } catch (error) {
         res.status(500).json({ message: 'Error server', error: error.message });
     }

@@ -6,7 +6,17 @@ exports.tambahKalori = async (req, res) => {
         if (!userId || !nama_makanan || !kalori) {
             return res.status(400).json({ message: 'Data tidak lengkap' });
         }
-        // Logic insert
+                const tanggal = new Date().toISOString().split('T')[0];
+        const result = await db.query(
+            'INSERT INTO calorie_records (user_id, nama_makanan, kalori, tanggal) VALUES ($1, $2, $3, $4) RETURNING id',
+            [userId, nama_makanan, kalori, tanggal]
+        );
+
+        res.status(201).json({
+            status: 'success',
+            message: 'Kalori berhasil ditambahkan',
+            id: result.rows[0].id
+        });
     } catch (error) {
         res.status(500).json({ message: 'Error server', error: error.message });
     }

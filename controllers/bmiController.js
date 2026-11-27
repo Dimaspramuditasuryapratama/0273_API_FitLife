@@ -15,7 +15,22 @@ exports.hitungIMT = async (req, res) => {
         else if (nilaiImt >= 18.5 && nilaiImt < 25) kategori = 'Normal';
         else if (nilaiImt >= 25 && nilaiImt < 30) kategori = 'Gemuk';
         else kategori = 'Obesitas';
-        // Logic simpan & response
+                if (userId) {
+            await db.query(
+                'INSERT INTO bmi_records (user_id, berat_badan, tinggi_badan, nilai_imt, kategori) VALUES ($1, $2, $3, $4, $5)',
+                [userId, berat_badan, tinggi_badan, nilaiImt, kategori]
+            );
+        }
+
+        res.status(200).json({
+            status: 'success',
+            data: {
+                berat_badan,
+                tinggi_badan,
+                nilai_imt: parseFloat(nilaiImt),
+                kategori
+            }
+        });
     } catch (error) {
         res.status(500).json({ message: 'Error server', error: error.message });
     }

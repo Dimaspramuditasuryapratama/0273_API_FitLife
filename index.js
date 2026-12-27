@@ -24,10 +24,16 @@ app.get('/api/health', (req, res) => {
 const authRoutes = require('./routes/authRoutes');
 const bmiRoutes = require('./routes/bmiRoutes');
 const calorieRoutes = require('./routes/calorieRoutes');
+const profileRoutes = require('./routes/profileRoutes');
+const foodLogRoutes = require('./routes/foodLogRoutes');
+const weightLogRoutes = require('./routes/weightLogRoutes');
 
 app.use('/api/auth', authRoutes);
 app.use('/api/bmi', bmiRoutes);
 app.use('/api/calories', calorieRoutes);
+app.use('/api/profile', profileRoutes);
+app.use('/api/food-logs', foodLogRoutes);
+app.use('/api/weight-logs', weightLogRoutes);
 
 app.listen(port, () => {
     console.log(`🚀 Server berjalan di http://localhost:${port}`);

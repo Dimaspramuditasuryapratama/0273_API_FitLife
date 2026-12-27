@@ -1,23 +1,15 @@
-const { Pool } = require('pg');
-require('dotenv').config();
+const mysql = require('mysql2/promise');
 
-const pool = new Pool({
-    host: process.env.DB_HOST,
-    user: process.env.DB_USER,
-    password: process.env.DB_PASSWORD,
-    database: process.env.DB_NAME,
-    port: process.env.DB_PORT,
+const pool = mysql.createPool({
+  host: process.env.DB_HOST || '127.0.0.1',
+  port: Number(process.env.DB_PORT) || 3306,
+  user: process.env.DB_USER || 'root',
+  password: process.env.DB_PASSWORD || '',
+  database: process.env.DB_NAME || 'fitlife_db',
+  waitForConnections: true,
+  connectionLimit: 10,
+  queueLimit: 0,
+  decimalNumbers: true,
 });
 
-pool.connect()
-    .then(client => {
-        console.log('✅ Terhubung ke database PostgreSQL');
-        client.release();
-    })
-    .catch(err => {
-        console.error('❌ Gagal terhubung ke database:', err.message);
-    });
-
-module.exports = {
-    query: (text, params) => pool.query(text, params),
-};
+module.exports = pool;

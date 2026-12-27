@@ -29,13 +29,14 @@ exports.getFoodLogs = async (req, res) => {
 
 exports.createFoodLog = async (req, res) => {
   const { food_name, calories, meal_type, log_date } = req.body;
-  const mealTypeId = mealMap[(meal_type || 'sarapan').toLowerCase()] || 1;
+  const normalizedMeal = (meal_type || 'sarapan').toLowerCase().trim().replace(/\s+/g, '_');
+  const mealTypeId = mealMap[normalizedMeal] || 1;
   const entryDate = log_date || new Date().toISOString().split('T')[0];
   try {
     const [result] = await db.query(
       `INSERT INTO food_entries (user_id, meal_type_id, name, calories_per_serving, servings, entry_date)
        VALUES (?, ?, ?, ?, 1.0, ?)`,
-      [req.user.id, mealTypeId, food_name, calories, entryDate]
+      [req.user.id, mealTypeId, food_name, Math.round(Number(calories)), entryDate]
     );
     res.status(201).json({
       success: true,
@@ -44,12 +45,13 @@ exports.createFoodLog = async (req, res) => {
         id: result.insertId,
         user_id: req.user.id,
         food_name,
-        calories,
+        calories: Math.round(Number(calories)),
         meal_type: mealReverse[mealTypeId],
         log_date: entryDate
       }
     });
   } catch (error) {
+    console.error('Error createFoodLog:', error);
     res.status(500).json({ success: false, message: 'Error server: ' + error.message, data: null });
   }
 };

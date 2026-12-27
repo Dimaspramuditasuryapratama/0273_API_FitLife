@@ -35,6 +35,6 @@ app.use('/api/profile', profileRoutes);
 app.use('/api/food-logs', foodLogRoutes);
 app.use('/api/weight-logs', weightLogRoutes);
 
-app.listen(port, () => {
+app.listen(port, '0.0.0.0', () => {
     console.log(`🚀 Server berjalan di http://localhost:${port}`);
-}); 
+});
